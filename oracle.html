@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle · Aelisium</title>
+<meta name="claude:search" content="AI agent page of Aelisium: a chat with the Oracle, which reads Elysium token data and proposes a basket of tokens with weights, shown as a recipe card; below, a form to name the vault, pick a painted picture and sign it with a wallet to publish it.">
+<meta name="description" content="Describe a vault to the Oracle, an AI agent that reads Elysium token data and proposes a recipe you can sign and publish.">
+<link rel="icon" type="image/png" href="/img/logo-128.png">
+<link rel="apple-touch-icon" href="/img/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="oracle">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="sec oracle sec-first" id="oracle">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow-line">The Oracle · AI agent</p>
+        <h1 class="h1">Describe a vault. <em>The Oracle forges the recipe.</em></h1>
+      </div>
+      <p class="sec-note">It reads token data on Elysium, picks the mix and the weights, and explains why. It never touches your funds: you review and sign.</p>
+    </header>
+    <div class="oracle-grid">
+      <div class="chat">
+        <div class="chat-log" id="chat-log" aria-live="polite">
+          <div class="msg msg-ai"><p>I am the Oracle. Tell me what you want to hold — a theme, a risk level, a number of tokens — and I will propose a sealed recipe.</p></div>
+        </div>
+        <div class="chips" id="chips">
+          <button type="button">Top 5 by volume, weighted by liquidity</button>
+          <button type="button">A safe vault: majors and a stable</button>
+          <button type="button">AI agent tokens only</button>
+          <button type="button">Meme basket, skip thin liquidity</button>
+        </div>
+        <form class="ask ask-chat" id="ask-chat" autocomplete="off">
+          <input name="q" type="text" placeholder="e.g. 8 tokens, half majors, half AI…" aria-label="Message the Oracle" maxlength="400">
+          <button class="btn btn-gold btn-sm" type="submit">Send</button>
+        </form>
+      </div>
+      <aside class="proposal" id="proposal">
+        <div class="proposal-empty">
+          <span class="num">Ω</span>
+          <p>The proposed recipe appears here.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec sec-dark" id="forge">
+  <div class="wrap split">
+    <aside class="split-side"><p class="eyebrow-line">Create</p></aside>
+    <div class="split-main">
+      <h2 class="h2 sm">Publish the recipe as a vault. Your wallet signs it — no funds move.</h2>
+      <form class="forge-form" id="forge-form" autocomplete="off">
+        <div class="ff-row">
+          <label class="fld"><span>Name</span><div class="fld-in"><input id="f-name" maxlength="40" placeholder="Ask the Oracle first" required></div></label>
+          <label class="fld"><span>Symbol</span><div class="fld-in"><input id="f-sym" maxlength="8" placeholder="ABC" required></div></label>
+        </div>
+        <fieldset class="pics"><legend>Picture</legend><div class="pics-grid" id="pics"></div></fieldset>
+        <div class="ff-recipe" id="f-recipe"><p class="muted">The recipe the Oracle proposes appears here.</p></div>
+        <button class="btn btn-gold" type="submit" id="f-submit" disabled>Sign and publish</button>
+        <p class="muted small" id="f-note">You sign a plain text message that lists the recipe. It cannot move funds.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="/js/oracle-page.js"></script>
+</body>
+</html>

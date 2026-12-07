@@ -25,9 +25,28 @@ export const DEMO_TOKENS = [
 
 let cache = { at: 0, list: null, live: false };
 
+// live HYPE/USD from the Ramses USDC/WHYPE pool on Elysium (slot0 → sqrtPriceX96)
+let hypeCache = { at: 0, v: null };
+export async function liveHypeUsd() {
+  if (hypeCache.v && Date.now() - hypeCache.at < 60_000) return hypeCache.v;
+  try {
+    const r = await fetch(process.env.ELYSIUM_RPC || 'https://rpc.elysium.kinetiq.xyz', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: '0xD329b88BA62483918c3F6c9421178345cF9EEBc2', data: '0x3850c7bd' }, 'latest'] }) });
+    const j = await r.json();
+    const sqrt = Number(BigInt('0x' + j.result.slice(2, 66)));
+    const usd = 1 / (((sqrt / 2 ** 96) ** 2) * 1e-12);
+    if (usd > 0 && usd < 1e6) { hypeCache = { at: Date.now(), v: usd }; return usd; }
+  } catch { /* keep demo price */ }
+  return null;
+}
+
 export async function loadTokens() {
   const url = process.env.ELYSIUM_TOKENS_URL;
-  if (!url) return { list: DEMO_TOKENS, live: false };
+  if (!url) {
+    const h = await liveHypeUsd();
+    const list = h ? DEMO_TOKENS.map(t => t.symbol === 'HYPE' ? { ...t, price: +h.toFixed(4), livePrice: true } : t) : DEMO_TOKENS;
+    return { list, live: false };
+  }
   if (cache.list && Date.now() - cache.at < 60_000) return cache;
   try {
     const r = await fetch(url, { headers: { accept: 'application/json' } });

@@ -1,0 +1,10 @@
+import { init, $ } from './common.js';
+init();
+const TOK = [['HYPE', '#d4af6a'], ['WETH', '#9aa7e8'], ['WBTC', '#e8a95b'], ['NEURA', '#a68cf0'], ['USDC', '#7fb7e6'], ['DELPH', '#7fc9a4'], ['SOLA', '#e48a7c']];
+const recipes = [[[0, 30], [1, 25], [2, 25], [4, 20]], [[3, 40], [6, 35], [5, 25]], [[1, 20], [2, 20], [4, 20], [5, 15], [3, 15], [0, 10]]];
+const rc = $('#recipe'), leg = document.createElement('div'); leg.className = 'recipe-legend'; rc.after(leg);
+let i = 0;
+const paint = () => { const r = recipes[i++ % recipes.length]; rc.textContent = ''; leg.textContent = '';
+  r.forEach(([t, w]) => { const s = document.createElement('i'); s.style.background = TOK[t][1]; s.style.flexGrow = w; rc.append(s);
+    const l = document.createElement('span'), b = document.createElement('b'); b.style.background = TOK[t][1]; l.append(b, document.createTextNode(TOK[t][0] + ' ' + w + '%')); leg.append(l); }); };
+paint(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(paint, 3800);

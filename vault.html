@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault · Aelisium</title>
+<meta name="claude:search" content="Detail page of one Aelisium vault on Elysium: painted picture, name and creator, a donut of the tokens inside one share, a 7-day chart, the reason for the mix, and a mint and redeem panel priced in HYPE.">
+<meta name="description" content="One Aelisium vault: its recipe, its recent move and the mint panel.">
+<link rel="icon" type="image/png" href="/img/logo-128.png">
+<link rel="apple-touch-icon" href="/img/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="vault">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="page-head vhead">
+  <div class="wrap vhead-in" id="vhead"><div class="vempty">Loading vault…</div></div>
+</section>
+<section class="sec sec-tight">
+  <div class="wrap vgrid">
+    <div class="vmain">
+      <div class="card">
+        <div class="card-h"><h2 class="h3">Inside one share</h2><span class="muted" id="vweight"></span></div>
+        <div class="comp"><svg class="donut" id="donut" viewBox="0 0 120 120" aria-hidden="true"></svg><ul class="comp-list" id="comp"></ul></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 class="h3">Last 7 days</h2><span class="muted">estimated from the mix</span></div>
+        <svg class="vchart" id="vchart" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="card" id="vwhy-card" hidden><div class="card-h"><h2 class="h3">Why this mix</h2></div><p class="vwhy" id="vwhy"></p></div>
+    </div>
+    <aside class="mint card" id="mint">
+      <div class="seg2" role="tablist"><button class="on" data-m="mint" role="tab" aria-selected="true">Mint</button><button data-m="redeem" role="tab" aria-selected="false">Redeem</button></div>
+      <label class="fld"><span id="fld-k">You pay</span>
+        <div class="fld-in"><input id="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="0.0"><b id="fld-u">HYPE</b></div>
+        <small class="muted" id="fld-bal">Connect a wallet to see your balance</small>
+      </label>
+      <dl class="quote" id="quote">
+        <div><dt>Value</dt><dd class="mono" id="q-usd">—</dd></div>
+        <div><dt>You receive (est.)</dt><dd class="mono" id="q-out">—</dd></div>
+        <div><dt>HYPE price</dt><dd class="mono" id="q-px">—</dd></div>
+        <div><dt>Protocol fee</dt><dd class="mono">0%</dd></div>
+      </dl>
+      <button class="btn btn-gold btn-block" type="button" id="mint-btn">Connect wallet</button>
+      <p class="muted small" id="mint-note"></p>
+      <div class="mint-links"><button type="button" class="link-gold" id="copy-recipe">Copy recipe</button><button type="button" class="link-gold" id="share">Copy link</button></div>
+    </aside>
+  </div>
+</section>
+</main>
+<script type="module" src="/js/vault.js"></script>
+</body>
+</html>

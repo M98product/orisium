@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaults · Aelisium</title>
+<meta name="claude:search" content="List of Aelisium vaults on the Elysium chain, each with a painted profile picture, its token mix shown as coin icons, a 7-day sparkline, price per share, 24h change and creator. Search, filters and sorting; each row opens the vault page.">
+<meta name="description" content="Every Aelisium vault on Elysium: what is inside one share, its 24h move and who created it.">
+<link rel="icon" type="image/png" href="/img/logo-128.png">
+<link rel="apple-touch-icon" href="/img/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="vaults">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow-line">Explore</p>
+    <h1 class="h1">Every vault on <em>Elysium</em></h1>
+    <p class="lede">Each vault is one token holding a fixed recipe. Click a vault to see what is inside and mint it.</p>
+  </div>
+</section>
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="toolbar">
+      <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="search" type="search" placeholder="Search a vault or a token" aria-label="Search vaults"></label>
+      <div class="filters" role="tablist" aria-label="Filter vaults">
+        <button class="pill on" data-f="all" role="tab" aria-selected="true">All</button>
+        <button class="pill" data-f="community" role="tab" aria-selected="false">Community</button>
+        <button class="pill" data-f="example" role="tab" aria-selected="false">Examples</button>
+        <button class="pill" data-f="mine" role="tab" aria-selected="false">Mine</button>
+        <label class="sort">Sort
+          <select id="sort"><option value="new">Newest</option><option value="chg">24h change</option><option value="tokens">Most tokens</option><option value="name">Name</option></select>
+        </label>
+      </div>
+    </div>
+    <div class="vtable" role="table" aria-label="Vaults">
+      <div class="vtr vth" role="row"><span>Vault</span><span>Inside one share</span><span>7 days</span><span class="r">Per share</span><span class="r">24h</span><span class="r">Creator</span></div>
+      <div id="rows"><div class="vempty">Loading vaults…</div></div>
+    </div>
+    <p class="note" id="vnote"></p>
+  </div>
+</section>
+</main>
+<script type="module" src="/js/vaults.js"></script>
+</body>
+</html>

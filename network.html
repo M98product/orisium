@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network · Aelisium</title>
+<meta name="claude:search" content="Live dashboard of the Elysium chain for Aelisium: block height, average block time, gas price, HYPE price from an on-chain pool, a list of the latest blocks linking to the explorer, chain details and a button to add Elysium to a wallet.">
+<meta name="description" content="Live Elysium figures: block height, block time, gas price, HYPE price and the latest blocks.">
+<link rel="icon" type="image/png" href="/img/logo-128.png">
+<link rel="apple-touch-icon" href="/img/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="network">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow-line">Network</p>
+    <h1 class="h1">Elysium, <em>live</em>.</h1>
+    <p class="lede">Read straight from the Elysium RPC every few seconds. Aelisium vaults live on this chain.</p>
+  </div>
+</section>
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><span class="k">Block height</span><b class="mono" id="k-block">—</b><small id="k-block-t">&nbsp;</small></div>
+      <div class="kpi"><span class="k">Avg block time</span><b class="mono" id="k-bt">—</b><small>last 10 blocks</small></div>
+      <div class="kpi"><span class="k">Gas price</span><b class="mono" id="k-gas">—</b><small>gwei</small></div>
+      <div class="kpi"><span class="k">HYPE price</span><b class="mono" id="k-px">—</b><small>Ramses USDC/WHYPE pool</small></div>
+    </div>
+    <div class="netgrid">
+      <div class="card">
+        <div class="card-h"><h2 class="h3">Latest blocks</h2><span class="st st-live" id="net-st">Live</span></div>
+        <ol class="blocks mono" id="blocks"><li class="muted">Reading Elysium…</li></ol>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 class="h3">Chain details</h2></div>
+        <dl class="specs">
+          <div><dt>Network</dt><dd>Elysium</dd></div>
+          <div><dt>Chain ID</dt><dd class="mono">99901</dd></div>
+          <div><dt>Gas token</dt><dd>HYPE</dd></div>
+          <div><dt>RPC</dt><dd class="mono small">rpc.elysium.kinetiq.xyz</dd></div>
+          <div><dt>Explorer</dt><dd><a class="link-gold" href="https://elysium.kinetiq.xyz/explorer" target="_blank" rel="noopener">elysium.kinetiq.xyz ↗</a></dd></div>
+        </dl>
+        <button class="btn btn-ghost btn-block" type="button" id="add-chain">Add Elysium to my wallet</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="/js/network.js"></script>
+</body>
+</html>

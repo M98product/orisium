@@ -1,50 +1,42 @@
 # Aelisium
 
-Quantum-safe composite vaults on Elysium, with **the Oracle**, an AI agent (Groq) that designs vault recipes.
+Quantum-safe composite vaults on Elysium (chain 99901), with **the Oracle**, an AI agent (Groq) that designs vault recipes.
 
-## Structure
+## Pages
 
-```
-index.html, style.css, app.js   the site (static)
-oracle.js                       the Oracle chat on the page
-api/oracle.js                   the AI agent (Vercel serverless function, Groq + tool calling)
-api/_tokens.js                  Elysium token data + recipe builder
-img/                            assets
-```
+| URL | What it does |
+|---|---|
+| `/` | Home: intro animation, live HYPE price and block, featured vaults |
+| `/vaults` | Every vault with its picture and token icons; search, filters (All / Community / Examples / Mine), sort |
+| `/vault?id=…` | One vault: recipe donut, 7-day estimate, creator, mint / redeem panel |
+| `/oracle` | Chat with the Oracle, then name the vault, pick a picture, sign with your wallet and publish |
+| `/network` | Live Elysium: block height, block time, gas, HYPE price, latest blocks, "Add Elysium to wallet" |
+| `/security`, `/docs` | Post-quantum signatures, lifecycle, roadmap, FAQ |
 
-## Déploiement sur Vercel
+## What is live
 
-1. Importer le dépôt GitHub dans Vercel (Framework preset : **Other**, pas de build).
-2. Settings → Environment Variables :
-   - `GROQ_API_KEY` : ta clé Groq (obligatoire)
-   - `GROQ_MODEL` : optionnel, par défaut `llama-3.3-70b-versatile`
-   - `ELYSIUM_TOKENS_URL` : optionnel, URL d'un flux JSON de tokens Elysium (voir plus bas)
-3. Redeploy.
+- **Wallet**: any EIP-1193 wallet (MetaMask, Rabby…). Connect switches or adds Elysium automatically, shows address and HYPE balance.
+- **Chain data**: read from `https://rpc.elysium.kinetiq.xyz` through `/api/rpc`. HYPE price comes from the Ramses USDC/WHYPE pool.
+- **Vault creation**: the creator signs a plain text message (no funds move); `/api/vaults` checks the signature and saves the vault.
+- **Mint / redeem**: the panel is ready but stays off until the vault contracts are deployed — then set `CONTRACTS.factory` in `js/config.js`.
 
-## Comment marche l'Oracle
+## Settings (`js/config.js`)
 
-`POST /api/oracle` avec `{ "messages": [{ "role": "user", "content": "..." }] }`.
+`SITE.ca` (token address — the top bar shows and copies it), `SITE.buy` (buy link), `SITE.x` (X account), `CONTRACTS` (after deployment).
 
-L'agent a trois outils :
-- `search_tokens` : liste et trie les tokens (volume, liquidité, holders, mcap, variation)
-- `get_token` : un token précis
-- `propose_recipe` : la recette finale (1 à 16 tokens, poids calculés côté serveur : equal / volume / liquidity / mcap / custom)
+## Vercel
 
-Il répond avec `{ reply, recipe, demo }`. Il ne touche jamais aux fonds : l'utilisateur signe lui-même.
-Limite : 25 questions par IP toutes les 10 minutes.
+- Framework preset **Other**, Root Directory empty, no build command.
+- Environment variables:
+  - `GROQ_API_KEY` (required, the Oracle)
+  - `BLOB_READ_WRITE_TOKEN` (required to keep created vaults: Vercel → Storage → Create → Blob → connect to the project; Vercel adds it automatically). Without it, vaults are kept in memory and disappear on redeploy.
+  - `GROQ_MODEL`, `ELYSIUM_TOKENS_URL`, `ELYSIUM_RPC` (optional)
 
-## Données des tokens
+## Token data
 
-Tant que `ELYSIUM_TOKENS_URL` n'est pas défini, l'Oracle utilise une **liste de démo** (noms inventés) et le dit dans ses réponses.
-Pour brancher les vraies données, l'URL doit renvoyer un tableau JSON (ou `{ "tokens": [...] }`) :
+HYPE is priced live on chain. Other tokens are a demo list (invented names) until `ELYSIUM_TOKENS_URL` points to a JSON feed:
+`[{ "symbol", "name", "address", "price", "change24h", "volume24h", "liquidity", "holders", "mcap", "category" }]`.
 
-```json
-[{ "symbol": "HYPE", "name": "Hyperliquid", "address": "0x…", "price": 31.4, "change24h": 2.8,
-   "volume24h": 18400000, "liquidity": 42000000, "holders": 51200, "mcap": 10500000000, "category": "major" }]
-```
+## Credits
 
-Catégories reconnues : `major`, `stable`, `meme`, `ai`, `defi`, `infra`, `launch`.
-
-## Crédits
-
-Tableaux : The Cleveland Museum of Art, Open Access (CC0). Photo du temple d'Héphaïstos : George E. Koronaios (CC0).
+Pictures: The Cleveland Museum of Art, Open Access (CC0). Temple of Hephaestus photo: George E. Koronaios (CC0).

@@ -1,8 +1,12 @@
 {
   "name": "aelisium",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Aelisium — quantum-safe composite vaults on Elysium, with the Oracle AI agent (Groq).",
-  "engines": { "node": ">=18" }
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@vercel/blob": "^0.27.0",
+    "viem": "^2.21.0"
+  }
 }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Aelisium</title>
+<meta name="claude:search" content="Security page of Aelisium: a bar comparison of post-quantum ML-DSA-65 key, signature and transfer sizes against ECDSA, and cards on no admin keys, fixed recipes, an AI agent that holds no funds, signed publishing and audit status.">
+<meta name="description" content="How Aelisium protects vaults: post-quantum ML-DSA-65 signatures, no admin keys, fixed recipes.">
+<link rel="icon" type="image/png" href="/img/logo-128.png">
+<link rel="apple-touch-icon" href="/img/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="security">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow-line">Security</p>
+    <h1 class="h1">Keys built for <em>what comes next</em>.</h1>
+    <p class="lede">Vault actions are signed with ML-DSA-65, the post-quantum standard NIST published as FIPS 204, instead of elliptic-curve keys.</p>
+  </div>
+</section>
+<section class="sec sec-dark" id="seal">
+  <div class="wrap split">
+    <aside class="split-side">
+      <p class="eyebrow-line">The Seal</p>
+      <a class="link-gold" href="#" id="sign-demo">Sign a test message →</a>
+      <p class="demo-out mono" id="demo-out" hidden></p>
+    </aside>
+    <div class="split-main">
+      <h2 class="h2 sm">A sealed transfer weighs 5,344 bytes — roughly 48× an ECDSA one. Fees price the extra weight, security doesn’t pay for it.</h2>
+      <div class="bars" id="bars">
+        <div class="bar-row" data-pq="1952" data-ec="33"><span>Public key</span><div class="bar-track"><i class="pq"></i><i class="ec"></i></div><span class="bar-v"><b>1,952</b><small>≈33</small></span></div>
+        <div class="bar-row" data-pq="3309" data-ec="65"><span>Signature</span><div class="bar-track"><i class="pq"></i><i class="ec"></i></div><span class="bar-v"><b>3,309</b><small>≈65</small></span></div>
+        <div class="bar-row" data-pq="5344" data-ec="110"><span>Transfer</span><div class="bar-track"><i class="pq"></i><i class="ec"></i></div><span class="bar-v"><b>5,344</b><small>≈110</small></span></div>
+      </div>
+      <p class="legend"><span><i class="pq"></i>ML-DSA-65 (bytes)</span><span><i class="ec"></i>ECDSA, for comparison</span></p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" data-reveal>
+  <div class="wrap">
+    <div class="pillars">
+      <article class="pillar"><span class="num">I</span><h3>No admin keys</h3><p>Vault contracts have no owner, no pause switch and no upgrade path. Nobody can freeze a redemption.</p></article>
+      <article class="pillar"><span class="num">II</span><h3>Fixed recipe</h3><p>The tokens and amounts behind one share are written at creation and can never be edited.</p></article>
+      <article class="pillar"><span class="num">III</span><h3>The Oracle holds nothing</h3><p>The AI agent only reads data and drafts recipes. It has no wallet and cannot sign or move funds.</p></article>
+      <article class="pillar"><span class="num">IV</span><h3>Signed publishing</h3><p>Every community vault is published with its creator’s wallet signature, checked on our server.</p></article>
+      <article class="pillar"><span class="num">V</span><h3>Honest status</h3><p>Contracts are not audited yet. Post-quantum signatures are not a promise of absolute security.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="/js/security.js"></script>
+</body>
+</html>
