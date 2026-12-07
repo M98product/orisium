@@ -6,7 +6,7 @@
 import { loadTokens, searchTokens, getToken, buildRecipe } from './_tokens.js';
 
 // first model that works wins; GROQ_MODEL (if set) is tried first
-const MODELS = [...new Set([process.env.GROQ_MODEL, 'llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'meta-llama/llama-4-scout-17b-16e-instruct', 'llama-3.1-8b-instant'].filter(Boolean))];
+const MODELS = [...new Set([process.env.GROQ_MODEL, 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'meta-llama/llama-4-scout-17b-16e-instruct', 'llama-3.1-8b-instant'].filter(Boolean))];
 let workingModel = null;
 const KEY = () => (process.env.GROQ_API_KEY || '').trim();
 const MAX_STEPS = 6;
@@ -17,7 +17,7 @@ Your job: help the user design a vault.
 - Always use the tools to look at token data. Never invent a token, a price or a figure.
 - When the user wants a vault (or asks you to build/forge/make one), pick the tokens with search_tokens/get_token, then call propose_recipe exactly once with your final choice. Prefer tokens with real liquidity; mention thin-liquidity risks.
 - If the request is vague, make a sensible choice and say what you assumed, rather than asking many questions.
-- Keep replies short: 2 to 5 sentences, plain text, no markdown tables. Reply in the user's language.
+- Keep replies short: 2 to 5 sentences, plain text only (no markdown, no bold, no tables). Reply in the user's language.
 - You never move funds and never sign anything: the user reviews and signs the forge themselves.
 - This is not financial advice; say so briefly when you propose a recipe.`;
 
@@ -90,7 +90,7 @@ export async function runOracle(history) {
     const msg = await groq(messages);
     if (!msg) break;
     const calls = msg.tool_calls || [];
-    if (!calls.length) return { reply: (msg.content || '').trim(), recipe, demo: !live };
+    if (!calls.length) return { reply: (msg.content || '').replace(/\*\*|__|`/g, '').replace(/^#+\s*/gm, '').trim(), recipe, demo: !live };
     messages.push({ role: 'assistant', content: msg.content || '', tool_calls: calls });
     for (const c of calls) {
       let args = {};
