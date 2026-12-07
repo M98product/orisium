@@ -5,7 +5,10 @@
 
 import { loadTokens, searchTokens, getToken, buildRecipe } from './_tokens.js';
 
-const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+// first model that works wins; GROQ_MODEL (if set) is tried first
+const MODELS = [...new Set([process.env.GROQ_MODEL, 'llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'meta-llama/llama-4-scout-17b-16e-instruct', 'llama-3.1-8b-instant'].filter(Boolean))];
+let workingModel = null;
+const KEY = () => (process.env.GROQ_API_KEY || '').trim();
 const MAX_STEPS = 6;
 
 const SYSTEM = `You are the Oracle of Aelisium, an AI agent on the Elysium chain. Aelisium vaults ("composites") are single tokens that hold a fixed recipe of 1 to 16 tokens; the recipe can never change after the vault is forged; users mint with HYPE in one trade and can redeem for the underlying tokens at any time; actions are signed with post-quantum ML-DSA keys.
@@ -47,17 +50,33 @@ function limited(ip) {
 
 const slim = t => ({ symbol: t.symbol, name: t.name, category: t.category, price: t.price, change24h: t.change24h, volume24h: t.volume24h, liquidity: t.liquidity, holders: t.holders, mcap: t.mcap });
 
-async function groq(messages) {
+async function callGroq(model, messages) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-    body: JSON.stringify({ model: MODEL, messages, tools: TOOLS, tool_choice: 'auto', temperature: 0.3, max_tokens: 700 })
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY()}` },
+    body: JSON.stringify({ model, messages, tools: TOOLS, tool_choice: 'auto', temperature: 0.3, max_tokens: 700 })
   });
-  if (!r.ok) {
-    const txt = await r.text().catch(() => '');
-    const err = new Error('groq ' + r.status + ' ' + txt.slice(0, 200)); err.status = r.status; throw err;
+  if (r.ok) return (await r.json()).choices?.[0]?.message;
+  const j = await r.json().catch(() => ({}));
+  const err = new Error(j.error?.message || ('HTTP ' + r.status)); err.status = r.status; err.code = j.error?.code; throw err;
+}
+
+async function groq(messages) {
+  const order = workingModel ? [workingModel, ...MODELS.filter(m => m !== workingModel)] : MODELS;
+  let last;
+  for (const model of order) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try { const m = await callGroq(model, messages); workingModel = model; return m; }
+      catch (e) {
+        last = e;
+        if (e.status === 401 || e.status === 403) throw e;              // bad key: no point trying other models
+        if (e.status === 429) throw e;                                  // rate limited
+        if (e.code === 'tool_use_failed' && attempt === 0) continue;    // model wrote a bad tool call: retry once
+        break;                                                          // model missing/decommissioned/other: next model
+      }
+    }
   }
-  return (await r.json()).choices?.[0]?.message;
+  throw last;
 }
 
 export async function runOracle(history) {
@@ -88,8 +107,23 @@ export async function runOracle(history) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') { res.setHeader('allow', 'POST'); return res.status(405).json({ error: 'POST only' }); }
-  if (!process.env.GROQ_API_KEY) return res.status(503).json({ error: 'The Oracle is not configured yet (GROQ_API_KEY missing).' });
+  if (req.method === 'GET') {
+    // diagnostic: /api/oracle — is the key there, and does Groq accept it?
+    const out = { keySet: !!KEY(), keyLooksRight: KEY().startsWith('gsk_'), models: MODELS };
+    if (out.keySet) {
+      try {
+        const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { authorization: `Bearer ${KEY()}` } });
+        const j = await r.json().catch(() => ({}));
+        out.groqStatus = r.status;
+        if (r.ok) { const ids = (j.data || []).map(m => m.id); out.available = MODELS.filter(m => ids.includes(m)); }
+        else out.groqError = j.error?.message || 'HTTP ' + r.status;
+      } catch (e) { out.groqError = 'Groq unreachable: ' + e.message; }
+    }
+    res.setHeader('cache-control', 'no-store');
+    return res.status(200).json(out);
+  }
+  if (req.method !== 'POST') { res.setHeader('allow', 'GET, POST'); return res.status(405).json({ error: 'POST only' }); }
+  if (!KEY()) return res.status(503).json({ error: 'The Oracle is not configured yet: add GROQ_API_KEY in Vercel, then redeploy.' });
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'anon';
   if (limited(ip)) return res.status(429).json({ error: 'Too many questions, give the Oracle a few minutes.' });
 
@@ -107,7 +141,8 @@ export default async function handler(req, res) {
     return res.status(200).json(out);
   } catch (e) {
     console.error(e);
-    const busy = e.status === 429;
-    return res.status(busy ? 429 : 502).json({ error: busy ? 'The Oracle is busy, try again in a moment.' : 'The Oracle could not answer right now.' });
+    if (e.status === 429) return res.status(429).json({ error: 'The Oracle is busy (Groq rate limit), try again in a moment.' });
+    if (e.status === 401 || e.status === 403) return res.status(502).json({ error: 'Groq refused the API key. Check GROQ_API_KEY in Vercel (it starts with gsk_), then redeploy.' });
+    return res.status(502).json({ error: 'The Oracle could not answer: ' + String(e.message || 'unknown error').slice(0, 160) });
   }
 }
