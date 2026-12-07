@@ -5,7 +5,6 @@ export const SITE = {
   ca: '',            // token contract address — once set, the top bar shows it and copies it
   buy: '',           // full URL to buy the token (e.g. its Montra page)
   x: '',             // full URL of the X account
-  github: 'https://github.com/M98product/orisium',
 };
 
 export const CHAIN = {
