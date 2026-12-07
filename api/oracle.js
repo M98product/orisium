@@ -1,4 +1,4 @@
-// POST /api/oracle  — the Orisium Oracle, an AI agent (Groq) that designs composite vaults.
+// POST /api/oracle  — the Aelisium Oracle, an AI agent (Groq) that designs composite vaults.
 // Body: { messages: [{ role: 'user'|'assistant', content: string }] }
 // Reply: { reply: string, recipe: object|null, demo: boolean }
 // Env: GROQ_API_KEY (required), GROQ_MODEL (optional), ELYSIUM_TOKENS_URL (optional live token feed)
@@ -8,7 +8,7 @@ import { loadTokens, searchTokens, getToken, buildRecipe } from './_tokens.js';
 const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 const MAX_STEPS = 6;
 
-const SYSTEM = `You are the Oracle of Orisium, an AI agent on the Elysium chain. Orisium vaults ("composites") are single tokens that hold a fixed recipe of 1 to 16 tokens; the recipe can never change after the vault is forged; users mint with HYPE in one trade and can redeem for the underlying tokens at any time; actions are signed with post-quantum ML-DSA keys.
+const SYSTEM = `You are the Oracle of Aelisium, an AI agent on the Elysium chain. Aelisium vaults ("composites") are single tokens that hold a fixed recipe of 1 to 16 tokens; the recipe can never change after the vault is forged; users mint with HYPE in one trade and can redeem for the underlying tokens at any time; actions are signed with post-quantum ML-DSA keys.
 
 Your job: help the user design a vault.
 - Always use the tools to look at token data. Never invent a token, a price or a figure.

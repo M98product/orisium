@@ -1,11 +1,12 @@
-# Orisium
+# Aelisium
 
 Quantum-safe composite vaults on Elysium, with **the Oracle**, an AI agent (Groq) that designs vault recipes.
 
 ## Structure
 
 ```
-index.html, style.css, app.js   the site (static) + the Oracle chat
+index.html, style.css, app.js   the site (static)
+oracle.js                       the Oracle chat on the page
 api/oracle.js                   the AI agent (Vercel serverless function, Groq + tool calling)
 api/_tokens.js                  Elysium token data + recipe builder
 img/                            assets

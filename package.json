@@ -1,8 +1,8 @@
 {
-  "name": "orisium",
+  "name": "aelisium",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Orisium — quantum-safe composite vaults on Elysium, with the Oracle AI agent (Groq).",
+  "description": "Aelisium — quantum-safe composite vaults on Elysium, with the Oracle AI agent (Groq).",
   "engines": { "node": ">=18" }
 }
