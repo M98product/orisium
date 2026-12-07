@@ -26,13 +26,23 @@
       <div class="cta-row">
         <a class="btn btn-gold" href="/vaults">Explore vaults <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn-ghost" href="/oracle">Create a vault</a>
-        <a class="btn btn-ghost" href="/docs">How it works</a>
       </div>
-      <form class="ask" id="ask-hero" autocomplete="off">
-        <span class="ask-eye" aria-hidden="true"></span>
-        <input name="q" type="text" placeholder="Ask the Oracle to forge your vault…" aria-label="Ask the Oracle" maxlength="400">
-        <button class="btn btn-gold btn-sm" type="submit">Ask</button>
-      </form>
+      <div class="orc" id="orc">
+        <div class="orc-head">
+          <span class="orc-name"><img src="/img/logo-128.png" alt="" width="22" height="22">The Oracle</span>
+          <span class="orc-st"><i></i>AI agent · online</span>
+        </div>
+        <div class="orc-out" id="orc-out" aria-live="polite" hidden></div>
+        <form class="orc-in" id="orc-form" autocomplete="off">
+          <input name="q" type="text" maxlength="400" placeholder="Describe a vault: “5 AI tokens, safe weights”" aria-label="Ask the Oracle">
+          <button type="submit" aria-label="Ask the Oracle"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+        </form>
+        <div class="orc-chips" id="orc-chips">
+          <button type="button">Safe: majors + a stable</button>
+          <button type="button">AI agent tokens</button>
+          <button type="button">Top 5 by volume</button>
+        </div>
+      </div>
       <dl class="live-strip" id="live-strip">
         <div><dt>HYPE</dt><dd class="mono" id="ls-price">—</dd></div>
         <div><dt>Elysium block</dt><dd class="mono" id="ls-block">—</dd></div>
@@ -44,14 +54,6 @@
 </section>
 
 
-<section class="band" aria-label="Key figures">
-  <div class="wrap band-grid">
-    <div><span class="k">Signature</span><b>ML-DSA-65</b><small>NIST FIPS 204</small></div>
-    <div><span class="k">Recipe</span><b>Immutable</b><small>fixed at creation</small></div>
-    <div><span class="k">Tokens per vault</span><b>1 – 16</b><small>any Elysium token</small></div>
-    <div><span class="k">Fees to vault</span><b>Zero</b><small>you pay gas only</small></div>
-  </div>
-</section>
 
 <section class="sec" data-reveal>
   <div class="wrap">
@@ -74,24 +76,6 @@
   </div>
 </section>
 
-<section class="sec" id="why" data-reveal>
-  <div class="wrap">
-    <header class="sec-head center">
-      <p class="eyebrow-line">Why Aelisium</p>
-      <h2 class="h2">One vault instead of <em>sixteen trades</em> — and keys built for what comes next.</h2>
-    </header>
-    <div class="pillars">
-      <article class="pillar pillar-art">
-        <img src="/img/cb-guard.webp" alt="" loading="lazy">
-        <div><span class="num">I</span><h3>One trade, whole basket</h3><p>Pay in HYPE and the router buys each token at its weight, then mints your shares — a single transaction. Selling walks the same path back.</p></div>
-      </article>
-      <article class="pillar"><span class="num">II</span><h3>Post-quantum seal</h3><p>Every vault action is authorised with ML-DSA-65 rather than elliptic-curve keys, so a future quantum computer can’t forge your signature.</p></article>
-      <article class="pillar"><span class="num">III</span><h3>Redeem in kind</h3><p>Hand shares back and take your slice of every token inside. No owner, no pause switch, nobody in the way.</p></article>
-      <article class="pillar"><span class="num">IV</span><h3>A recipe set in stone</h3><p>The tokens and the amount of each behind one share are written at forge time. Nobody can edit them afterwards.</p></article>
-      <article class="pillar pillar-bg" style="--bg:url('img/cb-storm.webp')"><span class="num">V</span><h3>Rewards flow inward</h3><p>When a token in the mix pays its holders, anyone can sweep the rewards into the vault — and every share owns its part.</p></article>
-    </div>
-  </div>
-</section>
 
 
 <section class="forge" id="forge">

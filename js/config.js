@@ -4,7 +4,7 @@ export const SITE = {
   ticker: 'AELISIUM',
   ca: '',            // token contract address — once set, the top bar shows it and copies it
   buy: '',           // full URL to buy the token (e.g. its Montra page)
-  x: '',             // full URL of the X account
+  x: 'https://x.com/Aelisiumcom',
 };
 
 export const CHAIN = {

@@ -53,6 +53,7 @@ async function ask(q) {
 $('#ask-chat').addEventListener('submit', e => { e.preventDefault(); const i = e.target.q; ask(i.value); i.value = ''; });
 $('#chips').addEventListener('click', e => { if (e.target.matches('button')) ask(e.target.textContent); });
 const q0 = new URLSearchParams(location.search).get('q'); if (q0) setTimeout(() => ask(q0), 300);
+try { const h = JSON.parse(sessionStorage.getItem('ael.recipe') || 'null'); if (h?.recipe) { sessionStorage.removeItem('ael.recipe'); showRecipe(h.recipe, h.demo); bubble('ai', 'Here is the recipe from the home page. Name it, pick a picture and sign below.'); } } catch {}
 
 /* picture picker */
 const pics = $('#pics');
